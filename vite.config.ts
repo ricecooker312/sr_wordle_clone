@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/saihan_wordle_clone'
+  base: '/sr_wordle_clone'
 })
