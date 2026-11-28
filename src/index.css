@@ -1,0 +1,15 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background-color: #121213;
+}
+
+:root {
+    interpolate-size: allow-keywords;
+    --wordleGreen: #538D4E;
+    --wordleYellow: #B59F3B;
+    --wordleGray: #3A3A3C;
+    --emptyBorder: #3A3A3C;
+    --filledBorder: #565758;
+}

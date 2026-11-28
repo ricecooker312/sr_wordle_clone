@@ -1,0 +1,132 @@
+.container {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: white;
+    font-family: sans-serif;
+    border: none;
+}
+
+.word-grid {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.word {
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+
+.word-box {
+    border: 2px solid var(--emptyBorder);
+    height: 50px;
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(1);
+    transform-origin: center;
+    margin: 3px;
+    font-weight: 650;
+    font-size: 195%;
+    background-color: none;
+    text-transform: uppercase;
+}
+
+@keyframes typedIn {
+    0% {
+        transform: scale(1);
+        transform-origin: center;
+    }
+    30% {
+        transform: scale(1.085);
+        transform-origin: center;
+    }
+    75% {
+        transform: scale(1);
+        transform-origin: center;
+    }
+}
+
+@keyframes guessed {
+    0% {
+        transform: scaleY(1);
+        transform-origin: center;
+    }
+    50% {
+        transform: scaleY(0);
+        transform-origin: center;
+    }
+    100% {
+        transform: scaleY(1);
+        transform-origin: center;
+    }
+}
+
+@keyframes guessedGreen {
+    0% {
+        background-color: none;
+        border-color: var(--emptyBorder);
+    }
+    50% {
+        background-color: var(--wordleGreen);
+        border-color: var(--wordleGreen);
+    }
+    100% {
+        background-color: var(--wordleGreen);
+        border-color: var(--wordleGreen);
+    }
+}
+
+@keyframes guessedYellow {
+    0% {
+        background-color: none;
+        border-color: var(--emptyBorder);
+    }
+    50% {
+        background-color: var(--wordleYellow);
+        border-color: var(--wordleYellow);
+    }
+    100% {
+        background-color: var(--wordleYellow);
+        border-color: var(--wordleYellow);
+    }
+}
+
+@keyframes guessedGray {
+    0% {
+        background-color: none;
+        border-color: var(--emptyBorder);
+    }
+    50% {
+        background-color: var(--wordleGray);
+        border-color: var(--wordleGray);
+    }
+    100% {
+        background-color: var(--wordleGray);
+        border-color: var(--wordleGray);
+    }
+}
+
+.gray {
+    animation: guessed 0.5s ease-in-out forwards, guessedGray 0.5s steps(1) forwards;
+    overflow: hidden;
+}
+
+.green {
+    animation: guessed 0.5s ease-in-out forwards, guessedGreen 0.5s steps(1) forwards;
+    overflow: hidden;
+}
+
+.yellow {
+    animation: guessed 0.5s ease-in-out forwards, guessedYellow 0.5s steps(1) forwards;
+    overflow: hidden;
+}
+
+.filledIn {
+    animation: typedIn 0.2s ease-out;
+    border-color: var(--filledBorder);
+}
