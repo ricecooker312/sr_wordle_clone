@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-import possibleAnswers from '../public/possibleAnswers.txt?raw'
-import possibleGuesses from '../public/possibleGuesses.txt?raw'
+import possibleAnswers from './possibleAnswers.txt?raw'
+import possibleGuesses from './possibleGuesses.txt?raw'
 
 const App = () => {
     const [wordToGuess, setWordToGuess] = useState("")
