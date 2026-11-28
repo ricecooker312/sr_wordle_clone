@@ -8,6 +8,8 @@ const App = () => {
     const [wordToGuess, setWordToGuess] = useState("")
     const [word, setWord] = useState(["", "", "", "", "", ""])
     const [focusId, setFocusId] = useState(0)
+    const [solved, setSolved] = useState(false)
+    const [lost, setLost] = useState(false)
 
     const isLetter = (char: string) => /^[a-z]$/i.test(char)
 
@@ -21,6 +23,8 @@ const App = () => {
     useEffect(() => {
         const handleKeyPress = (e: KeyboardEvent) => {
             if (e.repeat) return
+            if (solved) return
+            if (lost) return
             if (isLetter(e.key)) {
                 setWord(word.map((prevWord, i) => (
                     i === focusId ? prevWord.length === 5 ? prevWord : prevWord + e.key : prevWord
@@ -84,13 +88,17 @@ const App = () => {
                                 colorLetters()
                             }
                         }, (i === 0 ? 80 : 400))
+
+                        setTimeout(() => {
+                            if (wordToGuess.toUpperCase() === guessedWord.toUpperCase()) {
+                                setSolved(true)
+                            } else if (wordToGuess.toUpperCase() !== guessedWord.toUpperCase() && focusId >= 5) {
+                                setLost(true)
+                            }
+                        }, 2200)
                     }
 
                     colorLetters()
-
-                    if (wordToGuess.toUpperCase() === guessedWord.toUpperCase()) {
-                        alert('You solved!')
-                    }
                 }
             }
         }
@@ -100,7 +108,21 @@ const App = () => {
         return () => {
             window.removeEventListener('keydown', handleKeyPress)
         }
-    }, [word, focusId])
+    }, [word, focusId, solved, lost])
+
+    useEffect(() => {
+        if (solved) {
+            alert('You solved!')
+        }
+    }, [solved])
+
+    useEffect(() => {
+        if (lost) {
+            alert("You lost")
+        }
+    }, [lost])
+
+    console.log(wordToGuess)
 
     return (
         <div className='container'>
