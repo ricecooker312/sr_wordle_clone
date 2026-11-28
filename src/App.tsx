@@ -118,7 +118,7 @@ const App = () => {
 
     useEffect(() => {
         if (lost) {
-            alert("You lost")
+            alert(`You lost. The word was ${wordToGuess}`)
         }
     }, [lost])
 
