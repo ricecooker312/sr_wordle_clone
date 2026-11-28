@@ -122,8 +122,6 @@ const App = () => {
         }
     }, [lost])
 
-    console.log(wordToGuess)
-
     return (
         <div className='container'>
             <div className='word-grid'>
